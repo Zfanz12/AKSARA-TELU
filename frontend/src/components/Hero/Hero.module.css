@@ -1,0 +1,265 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 728px;
+  padding: var(--space-10) var(--space-8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  border-radius: var(--radius-full);
+  filter: blur(32px);
+  pointer-events: none;
+}
+
+.blobOrange {
+  width: 384px;
+  height: 384px;
+  right: -80px;
+  bottom: -96px;
+  background: rgba(232, 141, 103, 0.2);
+}
+
+.blobBlue {
+  width: 320px;
+  height: 320px;
+  left: -80px;
+  top: -80px;
+  background: rgba(122, 183, 254, 0.2);
+}
+
+.container {
+  position: relative;
+  width: 100%;
+  /* Sama dengan lebar konten kartu di bawahnya (1280px − padding 2 × 32px) dan filter bar yang menempel */
+  max-width: 1216px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+@keyframes popInFade {
+  0% {
+    opacity: 0;
+    transform: scale(0.96) translateY(20px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.008) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.heading {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-10);
+  text-align: center;
+  animation: popInFade 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.title {
+  max-width: 984px;
+  font-weight: 700;
+  font-size: var(--text-display-lg);
+  line-height: 56px;
+  color: var(--color-primary-50);
+  text-align: center;
+}
+
+.description {
+  max-width: 1120px;
+  font-size: var(--text-body);
+  line-height: 20px;
+  color: #f8f8f8;
+  text-align: center;
+}
+
+.searchGroup {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* Search bar muncul duluan di milidetik pertama dengan durasi 1s */
+.searchCard {
+  width: 100%;
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  padding: 1px var(--space-4) var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  box-shadow: var(--shadow-landing);
+  animation: popInFade 1s cubic-bezier(0.16, 1, 0.3, 1) 0ms both;
+}
+
+/* Filter bar muncul 500ms setelah search bar mulai muncul (asinkron / tumpang tindih) durasi 1s */
+.filterWrapper {
+  width: 100%;
+  animation: popInFade 1s cubic-bezier(0.16, 1, 0.3, 1) 500ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heading,
+  .searchCard,
+  .filterWrapper {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+.searchRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) 0 0 var(--space-2);
+  border-radius: var(--radius-lg);
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-2) 0 var(--space-3);
+  cursor: text;
+}
+
+.searchIcon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.searchInput input {
+  flex: 1;
+  min-width: 0;
+  padding: 2px 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: var(--text-body);
+  color: var(--color-text);
+}
+
+.searchInput input::placeholder {
+  color: var(--color-text-subtle);
+}
+
+.submitButton {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.categories {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) 0 0 var(--space-4);
+  border-top: 1px solid #eaeaea;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.categories::-webkit-scrollbar {
+  display: none;
+}
+
+.categoryChip {
+  flex-shrink: 0;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  background: var(--color-chip);
+  color: var(--color-text-muted);
+  font-weight: 600;
+  font-size: var(--text-body-sm);
+  line-height: 18px;
+  white-space: nowrap;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.categoryChip:hover {
+  background: #dfe4ee;
+}
+
+.categoryChipActive,
+.categoryChipActive:hover {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+/* ===== Varian compact (setelah search) ===== */
+.compact {
+  min-height: 0;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+.compact .container {
+  max-width: 1216px;
+  margin: 0 auto; /* .compact memakai align-items: stretch, jadi perlu dipusatkan manual */
+}
+
+.compact .heading {
+  align-items: flex-start;
+  gap: var(--space-5);
+  text-align: left;
+}
+
+.compact .description {
+  max-width: 1120px;
+  text-align: left;
+}
+
+.compact .title {
+  width: 984px;
+  max-width: calc(100vw - 64px);
+  text-align: left;
+}
+
+.compact .searchCard {
+  border-radius: var(--radius-xl);
+  box-shadow: none;
+}
+
+.compact .searchRow {
+  filter: drop-shadow(0 4px 10px rgba(15, 76, 129, 0.06));
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: auto;
+    padding: var(--space-14) var(--space-4);
+  }
+  .title {
+    font-size: var(--text-heading-lg);
+    line-height: 40px;
+  }
+  .heading {
+    gap: var(--space-4);
+  }
+}

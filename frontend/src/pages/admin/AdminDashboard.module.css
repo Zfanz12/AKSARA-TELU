@@ -1,0 +1,637 @@
+/*
+ * Dashboard Administrator
+ * Aturan layout:
+ * - Semua kontainer memakai flex/grid + gap (setara Auto Layout), bukan margin/padding-bottom.
+ * - Spacing memakai skala 8px (--sp-*); 4px hanya untuk elemen mikro.
+ * - "Fill"  = flex: 1 / width: 100% / kolom 1fr.  "Hug" = flex: none + white-space: nowrap.
+ */
+
+.periodBtn {
+  font-weight: 500;
+  font-size: var(--text-label);
+  line-height: 16px;
+  letter-spacing: 0.2px;
+}
+
+/* ================= Komponen umum di dalam kartu ================= */
+
+/* Header kartu: judul kiri (fill), aksi/badge kanan (hug) */
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-4);
+}
+
+.cardHeader > :first-child {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+.cardHeaderText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.cardHeader > :not(.cardHeaderText):last-child {
+  flex: none;
+}
+
+.progressTrack {
+  width: 100%;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--a-soft);
+  overflow: hidden;
+}
+
+.progressFill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-full);
+}
+
+.textLink {
+  align-self: flex-start;
+  font-weight: 600;
+  font-size: var(--text-caption);
+  line-height: 16px;
+  letter-spacing: 0.3px;
+  color: var(--a-primary);
+}
+
+.textLink:hover {
+  text-decoration: underline;
+}
+
+/* ================= Baris 1 — kartu metrik ================= */
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--sp-4);
+}
+
+.statCard {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--sp-6);
+  padding: var(--sp-4);
+}
+
+.statCardHighlight::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: var(--a-warn);
+}
+
+.statCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.statIcon {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+}
+
+.statIconPrimary {
+  background: var(--a-soft);
+  color: var(--a-primary);
+}
+
+.statIconWarn {
+  background: var(--a-warn-bg);
+  color: var(--a-warn-text);
+}
+
+.statIconDanger {
+  background: var(--a-danger-bg);
+  color: var(--a-danger);
+}
+
+.statCardBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.statValue {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 var(--sp-2);
+  font-weight: 500;
+  font-size: var(--text-caption);
+  line-height: 16px;
+  letter-spacing: 0.3px;
+  color: var(--a-muted);
+}
+
+.statValue strong {
+  font-weight: 700;
+  font-size: var(--text-heading-sm);
+  line-height: 32px;
+  letter-spacing: -0.4px;
+  color: var(--a-text);
+}
+
+.statValue .statValueWarn {
+  color: var(--a-warn);
+}
+
+.statValue .statValueDanger {
+  color: var(--a-danger);
+}
+
+/* ================= Baris 2 & 3 — konten utama (fill) + kolom samping (fixed 320px) ================= */
+.splitRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: var(--sp-6);
+}
+
+.splitRowTop {
+  align-items: start;
+}
+
+/* ---------- Kartu grafik ---------- */
+.chartCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  padding: var(--sp-6);
+}
+
+.chartLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-label);
+  line-height: 16px;
+  color: var(--a-muted);
+}
+
+.chartLegend li {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  white-space: nowrap;
+}
+
+.chartLegendSwatch {
+  flex: none;
+  width: 8px;
+  height: 12px;
+  border-radius: var(--radius-xs);
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.chartAxis {
+  font-size: var(--text-caption);
+  fill: #727783;
+}
+
+.chartMonth {
+  font-size: var(--text-label);
+  font-weight: 600;
+  fill: #727783;
+}
+
+.chartMonthActive {
+  font-size: var(--text-label);
+  font-weight: 700;
+  fill: #081c32;
+}
+
+.chartInsight {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-4);
+  border-radius: var(--radius-md);
+  background: var(--a-soft);
+}
+
+.chartInsightText {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  font-weight: 600;
+  font-size: var(--text-label);
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  color: var(--a-text);
+}
+
+.chartInsightText svg {
+  flex: none;
+}
+
+/* ---------- Kartu distribusi kategori ---------- */
+.categoryCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  padding: var(--sp-6);
+}
+
+.categoryDesc {
+  font-size: var(--text-body-sm);
+  line-height: 20px;
+  color: var(--a-muted);
+}
+
+.categoryList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+  margin: 0;
+  padding: var(--sp-2) 0 var(--sp-6);
+  list-style: none;
+}
+
+.categoryItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.categoryLabel {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  font-weight: 600;
+  font-size: var(--text-label);
+  line-height: 16px;
+  color: var(--a-text);
+}
+
+.categoryName {
+  flex: 1;
+  min-width: 0;
+}
+
+.categoryDetail {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* Kotak sinkronisasi menempel di bawah kartu */
+.syncBox {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-4);
+  border-radius: var(--radius-md);
+  background: var(--a-soft);
+}
+
+.syncIcon {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: var(--a-chip);
+  color: var(--a-primary);
+}
+
+.syncText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  font-weight: 500;
+  font-size: var(--text-caption);
+  line-height: 16px;
+  letter-spacing: 0.3px;
+  color: var(--a-muted);
+}
+
+.syncText strong {
+  font-weight: 700;
+  color: var(--a-text);
+}
+
+.syncBtn {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  color: var(--a-muted);
+}
+
+.syncBtn:hover {
+  background: var(--a-chip);
+}
+
+/* ---------- Kartu antrean moderasi ---------- */
+.queueCard {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.queueHeader {
+  align-items: center;
+  padding: var(--sp-6) var(--sp-6) var(--sp-4);
+}
+
+.filterChips {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.filterChip {
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--radius-md);
+  background: var(--a-soft);
+  font-weight: 600;
+  font-size: var(--text-label);
+  line-height: 16px;
+  color: var(--a-muted);
+  white-space: nowrap;
+}
+
+.filterChip:hover {
+  background: var(--a-chip);
+}
+
+.filterChipActive,
+.filterChipActive:hover {
+  background: var(--a-primary-2);
+  color: #fff;
+}
+
+.colTitle {
+  min-width: 240px;
+}
+
+.colAuthor {
+  min-width: 160px;
+}
+
+.colNowrap {
+  white-space: nowrap;
+}
+
+.colRight {
+  text-align: right;
+}
+
+.cellStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.fileMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+.rowActions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.approveBtn,
+.rejectBtn {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+}
+
+.approveBtn {
+  background: var(--a-primary);
+  color: #fff;
+}
+
+.rejectBtn {
+  background: var(--a-danger-bg);
+  color: var(--a-danger);
+}
+
+/* ---------- Kolom samping ---------- */
+.sideColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+  min-width: 0;
+}
+
+.widgetCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.reportList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reportItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-4);
+  border-radius: var(--radius-md);
+  background: var(--a-soft);
+}
+
+.reportItemHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  font-size: var(--text-label);
+  line-height: 16px;
+}
+
+.reportTitle {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.priorityUrgent,
+.priorityNormal {
+  flex: none;
+  font-weight: 700;
+  font-size: var(--text-caption);
+}
+
+.priorityUrgent {
+  color: var(--a-danger);
+}
+
+.priorityNormal {
+  color: var(--a-secondary);
+}
+
+.reportText {
+  font-size: var(--text-body-sm);
+  line-height: 20px;
+  color: var(--a-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.reportItemFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  font-weight: 500;
+  font-size: var(--text-caption);
+  line-height: 16px;
+  color: var(--a-subtle);
+}
+
+.reportBtn {
+  flex: none;
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  font-weight: 600;
+  color: var(--a-primary);
+  white-space: nowrap;
+}
+
+.reportBtnDanger {
+  color: var(--a-danger);
+}
+
+.fullWidthBtn {
+  width: 100%;
+  font-size: var(--text-label);
+}
+
+.storageUsage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.storageUsageLabel {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  font-weight: 600;
+  font-size: var(--text-label);
+  line-height: 16px;
+  color: var(--a-muted);
+}
+
+.storageUsageLabel strong {
+  color: var(--a-text);
+}
+
+.storageStats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-2);
+}
+
+.storageStat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding: var(--sp-2);
+  border-radius: var(--radius-md);
+  background: var(--a-soft);
+  font-size: var(--text-label);
+  line-height: 16px;
+  color: var(--a-muted);
+}
+
+.storageStat strong {
+  color: var(--a-text);
+}
+
+/* ================= Responsif ================= */
+@media (max-width: 1440px) {
+  .statGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1280px) {
+  .splitRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Tabel antrean butuh lebar penuh: kolom samping turun ke bawah sebagai grid 2 kolom */
+@media (max-width: 1600px) {
+  .splitRowTop {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .splitRowTop .sideColumn {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    align-items: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .statGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-2);
+  }
+  .chartCard,
+  .categoryCard {
+    padding: var(--sp-4);
+  }
+  .queueHeader {
+    padding: var(--sp-4);
+  }
+}

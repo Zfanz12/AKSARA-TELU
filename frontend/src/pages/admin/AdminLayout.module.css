@@ -1,0 +1,315 @@
+/* Token warna & spacing panel admin (palet Figma "Admin AKSARA") */
+.shell {
+  --a-primary: #00478e;
+  --a-primary-2: #1f5faf;
+  --a-secondary: #3f5f8e;
+  --a-text: #081c32;
+  --a-muted: #424751;
+  --a-subtle: #727783;
+  --a-line: #c2c6d3;
+  --a-bg: #f8f9ff;
+  --a-soft: #eff4ff;
+  --a-chip: #dce9ff;
+  --a-chip-2: #d6e3ff;
+  --a-danger: #ba1a1a;
+  --a-danger-text: #93000a;
+  --a-danger-bg: #ffdad6;
+  --a-warn: #9a4823;
+  --a-warn-text: #7a300b;
+  --a-warn-bg: #ffdbce;
+  --a-ok: #1b7a43;
+  --a-ok-bg: #dcf5e6;
+  --a-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+  /* Skala spacing 8px (4px & 12px hanya untuk elemen mikro: badge, chip, tombol kecil) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-12: 48px;
+
+  --sidebar-w: 256px;
+  --topbar-h: 64px;
+
+  min-height: 100vh;
+  background: var(--a-bg);
+  color: var(--a-text);
+}
+
+/* ================= Sidebar (fixed, kolom vertikal) ================= */
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 40;
+  width: var(--sidebar-w);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--sp-6);
+  padding-bottom: var(--sp-6);
+  background: #fff;
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.04);
+  overflow-y: auto;
+}
+
+.sidebarSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand {
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: var(--topbar-h);
+  padding: 0 var(--sp-6);
+}
+
+.brand img {
+  height: 36px;
+  width: auto;
+}
+
+.navLabel {
+  padding: var(--sp-4) var(--sp-6) var(--sp-2);
+  font-weight: 700;
+  font-size: var(--text-caption);
+  line-height: 16px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--a-muted);
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding: 0 var(--sp-3);
+}
+
+/* Item navigasi: fill lebar sidebar, tinggi tetap 40px untuk semua state */
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+  min-height: 40px;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: var(--text-body);
+  line-height: 20px;
+  color: var(--a-muted);
+  text-align: left;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.navLink:hover {
+  background: var(--a-soft);
+  color: var(--a-text);
+}
+
+.navLinkActive,
+.navLinkActive:hover {
+  background: var(--a-primary-2);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: var(--a-shadow);
+}
+
+.logout,
+.logout:hover {
+  color: var(--a-danger);
+}
+
+.scrim {
+  display: none;
+}
+
+/* ================= Area utama ================= */
+.mainArea {
+  margin-left: var(--sidebar-w);
+  min-width: 0;
+}
+
+/* ---------- Topbar (baris horizontal) ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: 0 var(--sp-8);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(24px);
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.04);
+}
+
+.menuButton {
+  display: none;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  color: var(--a-muted);
+}
+
+.crumbs {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-weight: 600;
+  font-size: var(--text-label);
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  color: var(--a-muted);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.crumbSep {
+  font-weight: 400;
+  color: var(--a-line);
+}
+
+.crumbActive {
+  color: var(--a-primary);
+}
+
+.topbarActions {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+}
+
+.notifBtn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  color: var(--a-muted);
+}
+
+.notifBtn:hover {
+  background: var(--a-soft);
+}
+
+.notifDot {
+  position: absolute;
+  top: var(--sp-2);
+  right: var(--sp-2);
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--a-warn);
+}
+
+.divider {
+  flex: none;
+  width: 1px;
+  height: 24px;
+  background: var(--a-chip);
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.profileText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-weight: 500;
+  font-size: var(--text-caption);
+  line-height: 16px;
+  letter-spacing: 0.3px;
+  color: var(--a-muted);
+}
+
+.profileText strong {
+  font-weight: 600;
+  font-size: var(--text-label);
+  letter-spacing: 0.2px;
+  color: var(--a-text);
+}
+
+.avatar {
+  flex: none;
+  width: 32px;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: #1c2230;
+  color: #fff;
+  font-weight: 700;
+  font-size: var(--text-caption);
+}
+
+/* ---------- Konten halaman ---------- */
+.content {
+  padding: var(--sp-6) var(--sp-8) var(--sp-12);
+}
+
+/* ================= Responsif ================= */
+@media (max-width: 1100px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+  }
+  .sidebarOpen {
+    transform: none;
+  }
+  .scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    background: rgba(8, 28, 50, 0.35);
+  }
+  .mainArea {
+    margin-left: 0;
+  }
+  .menuButton {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    padding: 0 var(--sp-4);
+  }
+  .content {
+    padding: var(--sp-4) var(--sp-4) var(--sp-8);
+  }
+  .profileText,
+  .divider,
+  .crumbs {
+    display: none;
+  }
+  .topbarActions {
+    margin-left: auto;
+  }
+}
+
+.topSpacer {
+  flex: 1;
+}

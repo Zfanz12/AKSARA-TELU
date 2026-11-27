@@ -1,0 +1,125 @@
+.page {
+  min-height: 100vh;
+  background: var(--color-page);
+}
+
+@keyframes popInFade {
+  0% {
+    opacity: 0;
+    transform: scale(0.96) translateY(20px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.008) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.layout {
+  padding: var(--space-8) var(--space-8) var(--space-8);
+}
+
+.inner {
+  max-width: 1216px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-7);
+  animation: popInFade 1s cubic-bezier(0.16, 1, 0.3, 1) 500ms both;
+}
+
+.filterToggle {
+  display: none;
+}
+
+.sidebarWrap {
+  display: contents;
+}
+
+.results {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--space-6);
+  row-gap: var(--space-5);
+}
+
+.cardItem,
+.listItem {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  animation: popInFade 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: var(--color-surface, #ffffff);
+  border-radius: var(--radius-xl, 16px);
+  overflow: hidden;
+  border: 1px solid rgba(206, 218, 233, 0.7);
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+.list > *:last-child,
+.list > *:last-child > * {
+  border-bottom: 0 !important;
+}
+
+.paginationSpacing {
+  padding-top: var(--space-6);
+}
+
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-4);
+  }
+  .filterToggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: #fff;
+    font-weight: 600;
+    font-size: var(--text-body);
+    color: var(--color-primary);
+  }
+  .sidebarWrap {
+    display: none;
+  }
+  .sidebarOpen {
+    display: block;
+  }
+}
+
+@media (max-width: 640px) {
+  .layout {
+    padding: var(--space-6) var(--space-4);
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

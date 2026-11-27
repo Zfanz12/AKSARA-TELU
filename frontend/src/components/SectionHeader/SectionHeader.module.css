@@ -1,0 +1,48 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+.titleGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.iconBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+}
+
+.title {
+  font-weight: 600;
+  font-size: var(--text-title);
+  line-height: 26px;
+  color: var(--color-text);
+}
+
+.link {
+  font-weight: 600;
+  font-size: var(--text-body-sm);
+  line-height: 18px;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.link:hover {
+  text-decoration: underline;
+}

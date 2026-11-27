@@ -1,0 +1,348 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.9) 0%, rgba(238, 244, 251, 0.9) 100%),
+    linear-gradient(90deg, #f6f8fa 0%, #f6f8fa 100%);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 1px 27.7px rgba(31, 35, 40, 0.17);
+}
+
+.inner {
+  max-width: 1280px;
+  height: 80px;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6); /* jarak minimum supaya menu tidak menabrak tombol di layar sempit */
+}
+
+.brand {
+  width: 195px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  width: 157px;
+  height: 40px;
+  object-fit: cover;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.navLink {
+  font-weight: 700;
+  font-size: var(--text-body-lg);
+  line-height: 24px;
+  color: var(--color-text-nav);
+  transition: color 0.15s ease;
+}
+
+.navLink:hover,
+.navLinkActive {
+  color: var(--color-primary);
+}
+
+.actions {
+  width: 181px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.loginButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 124.5px;
+  min-height: 40px;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 500;
+  font-size: var(--text-body);
+  line-height: 20px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: background 0.15s ease;
+}
+
+.loginButton:hover {
+  background: var(--color-primary-600);
+}
+
+.loginIcon {
+  width: 13.5px;
+  height: 13.5px;
+}
+
+/* Varian "user" */
+.brandWide {
+  width: 276px;
+}
+
+.userActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-6);
+}
+
+.contributeButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 38px;
+  padding: 0 var(--space-4) 0 var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: var(--text-label);
+  line-height: 20px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: background 0.15s ease;
+}
+
+.contributeButton:hover {
+  background: var(--color-primary-600);
+}
+
+/* akar-icons:circle-plus — inset 8.33%, lalu -4.8% seperti di Figma */
+.circlePlusBox {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  overflow: hidden;
+}
+
+.circlePlus {
+  position: absolute;
+  top: calc(8.33% - 0.8px);
+  left: calc(8.33% - 0.8px);
+  width: calc(83.34% + 1.6px);
+  height: calc(83.34% + 1.6px);
+}
+
+.iconLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bookmarkIcon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Saat di halaman Koleksi: lingkaran biru 42px di belakang ikon */
+.iconLinkActive {
+  width: 42px;
+  height: 42px;
+  margin: -12px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  min-height: 42px;
+  border-radius: var(--radius-full);
+  background-image: linear-gradient(45deg, var(--color-primary) 0%, var(--color-primary-600) 100%);
+  color: #fff;
+  font-weight: 700;
+  font-size: var(--text-body-lg);
+  line-height: 16px;
+}
+
+/* ===== Menu akun ===== */
+.account {
+  position: relative;
+}
+
+.accountMenu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  z-index: 60;
+  width: 220px;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(15, 23, 41, 0.12);
+}
+
+.accountName {
+  padding: var(--space-2) var(--space-2) 0;
+  font-weight: 700;
+  font-size: var(--text-body);
+  color: var(--color-text);
+}
+
+.accountEmail {
+  padding: 0 var(--space-2) var(--space-2);
+  margin-bottom: var(--space-1);
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--text-label);
+  color: var(--color-text-subtle);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.accountItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-2) var(--space-2);
+  border-radius: var(--radius-md);
+  font-size: var(--text-body);
+  color: var(--color-text);
+  text-align: left;
+}
+
+.accountItem:hover {
+  background: var(--color-surface-muted);
+}
+
+/* ===== Menu HP ===== */
+.menuButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+}
+
+.menuButton:hover {
+  background: rgba(15, 76, 129, 0.06);
+}
+
+.mobileMenu {
+  display: none;
+  flex-direction: column;
+  padding: var(--space-2) var(--space-4) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  background: #fff;
+}
+
+.mobileLink {
+  text-align: left;
+  padding: var(--space-3) var(--space-2);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: var(--text-body-lg);
+  color: var(--color-text-nav);
+}
+
+.mobileLink:hover,
+.mobileLinkActive {
+  background: var(--color-surface-muted);
+  color: var(--color-primary);
+}
+
+.mobileCta {
+  margin-top: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Layar laptop kecil / tablet landscape: rapatkan header supaya menu & tombol tidak bertabrakan */
+@media (max-width: 1100px) {
+  .brand,
+  .brandWide,
+  .actions {
+    width: auto;
+  }
+  .nav {
+    gap: var(--space-5);
+  }
+  .userActions {
+    gap: var(--space-4);
+  }
+}
+
+@media (max-width: 960px) {
+  /* Tombol Kontribusi jadi ikon saja */
+  .contributeButton {
+    width: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+  .contributeButton span:last-child {
+    display: none;
+  }
+  .nav {
+    gap: var(--space-4);
+  }
+  .navLink {
+    font-size: var(--text-body-lg);
+  }
+}
+
+@media (max-width: 768px) {
+  .inner {
+    padding: 0 var(--space-4);
+    height: 64px;
+    gap: var(--space-3);
+  }
+  .logo {
+    width: 126px;
+    height: 32px;
+  }
+  .menuButton {
+    display: flex;
+  }
+  .mobileMenu {
+    display: flex;
+  }
+  /* Di HP, Kontribusi & Koleksi pindah ke menu ☰; lonceng notifikasi tetap tampil */
+  .actions,
+  .contributeButton,
+  .userActions > a:not(.contributeButton) {
+    display: none;
+  }
+  .userActions {
+    gap: var(--space-2);
+    margin-left: auto;
+  }
+  .avatar {
+    width: 36px;
+    min-height: 36px;
+    font-size: var(--text-body);
+  }
+  .brandWide {
+    width: auto;
+  }
+  .contributeButton span:last-child {
+    display: none;
+  }
+
+  .brand,
+  .actions {
+    width: auto;
+  }
+  .nav {
+    display: none;
+  }
+}

@@ -1,0 +1,119 @@
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-explore);
+}
+
+.titleGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.count {
+  padding: var(--space-1) var(--space-2) 2px var(--space-2);
+  border-radius: var(--radius-full);
+  font-size: var(--text-caption);
+  line-height: 16px;
+  color: var(--color-text-subtle);
+  white-space: nowrap;
+}
+
+.title {
+  font-weight: 600;
+  font-size: var(--text-title);
+  line-height: 26px;
+  color: var(--color-text);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.sort {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sortLabel {
+  font-weight: 600;
+  font-size: var(--text-caption);
+  line-height: 16px;
+  letter-spacing: 0.44px;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.selectWrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.select {
+  appearance: none;
+  width: 184.7px;
+  padding: var(--space-2) var(--space-8) var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+  font-weight: 600;
+  font-size: var(--text-body-sm);
+  line-height: 18px;
+  color: var(--color-text);
+  cursor: pointer;
+  outline: none;
+}
+
+.select:focus-visible {
+  box-shadow: 0 0 0 2px rgba(15, 76, 129, 0.3);
+}
+
+.selectChevron {
+  position: absolute;
+  right: 7.5px;
+  top: 13.5px;
+  width: 8px;
+  height: 4.933px;
+  pointer-events: none;
+}
+
+.viewToggle {
+  display: flex;
+  align-items: center;
+  height: 31px;
+  padding: var(--space-1);
+  border: 1px solid rgba(194, 199, 209, 0.3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+}
+
+.viewButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+}
+
+.viewButtonActive {
+  background: var(--color-surface);
+}
+
+.iconGrid {
+  width: 13.5px;
+  height: 13.5px;
+}
+
+.iconList {
+  width: 15px;
+  height: 12px;
+}

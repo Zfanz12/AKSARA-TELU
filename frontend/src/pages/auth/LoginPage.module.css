@@ -1,0 +1,21 @@
+.remember {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  align-self: flex-start;
+  font-weight: 300;
+  font-size: var(--text-body);
+  line-height: 18px;
+  color: #000;
+  cursor: pointer;
+}
+
+.remember input {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+/* Tombol Google 60px, sudut 10, garis hitam 50% */

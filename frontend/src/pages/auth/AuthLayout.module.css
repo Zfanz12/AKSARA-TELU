@@ -1,0 +1,282 @@
+/* Halaman Login (frame Figma "login mahasiswa"): panel kiri + kartu form di kanan */
+.page {
+  display: flex;
+  min-height: 100vh;
+  background: #fff;
+  font-family: 'Plus Jakarta Sans', var(--font-sans);
+  letter-spacing: 0.06em;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-10) var(--space-6);
+}
+
+/* Kartu 567px, sudut 15, garis tipis + bayangan lembut */
+.card {
+  width: 100%;
+  max-width: 567px;
+  padding: var(--space-12) var(--space-15) var(--space-12);
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.5);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  color: #000;
+}
+
+/* Logo kecil — hanya tampil di layar sempit saat panel kiri disembunyikan */
+.mobileLogo {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.mobileLogo img {
+  width: 132px;
+  height: auto;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.header {
+  margin-bottom: var(--space-4);
+}
+
+.title {
+  font-weight: 800;
+  font-size: var(--text-heading);
+  line-height: 35px;
+  color: #000;
+}
+
+.subtitle {
+  max-width: 345px;
+  margin-top: var(--space-4);
+  font-weight: 400;
+  font-size: var(--text-body);
+  line-height: 18px;
+  color: #000;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.labelRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.label {
+  font-weight: 700;
+  font-size: var(--text-body);
+  line-height: 18px;
+  color: #000;
+}
+
+/* Input persegi 53px dengan garis hitam 50% (sesuai Figma) */
+.input,
+.inputGroup {
+  width: 100%;
+  height: 53px;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.5);
+  border-radius: 0;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.input {
+  padding: 0 var(--space-6);
+  font-weight: 300;
+  font-size: var(--text-body);
+  letter-spacing: 0.06em;
+  color: #000;
+  outline: none;
+}
+
+.input::placeholder,
+.inputGroup input::placeholder {
+  color: #000;
+  opacity: 0.7;
+  font-weight: 300;
+}
+
+.input:hover,
+.inputGroup:hover {
+  border-color: rgba(0, 0, 0, 0.7);
+}
+
+.input:focus,
+.inputGroup:focus-within {
+  border-color: #1a7acc;
+  box-shadow: 0 0 0 3px rgba(26, 122, 204, 0.15);
+}
+
+.inputInvalid,
+.inputInvalid:hover,
+.inputInvalid:focus-within {
+  border-color: #cf222e;
+  box-shadow: 0 0 0 3px rgba(207, 34, 46, 0.1);
+}
+
+.inputGroup {
+  display: flex;
+  align-items: center;
+}
+
+.inputGroup input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 var(--space-2) 0 var(--space-6);
+  border: 0;
+  background: transparent;
+  outline: none;
+  font-weight: 300;
+  font-size: var(--text-body);
+  letter-spacing: 0.06em;
+  color: #000;
+}
+
+.eyeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-right: var(--space-2);
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.eyeButton:hover {
+  background: var(--color-surface-muted);
+  color: #000;
+}
+
+.error {
+  margin-top: -8px;
+  font-size: var(--text-label);
+  line-height: 16px;
+  letter-spacing: 0;
+  color: #cf222e;
+}
+
+.alert,
+.notice {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: var(--text-body-sm);
+  line-height: 19px;
+  letter-spacing: 0;
+}
+
+.alert {
+  border: 1px solid #f5c2c7;
+  background: #fff1f2;
+  color: #b42318;
+}
+
+.notice {
+  border: 1px solid #b7e1c1;
+  background: #effaf2;
+  color: #1a7f37;
+}
+
+.link {
+  font-weight: 800;
+  font-size: var(--text-body);
+  color: #1a7acc;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* Tombol Masuk 60px, sudut 10, teks 24 */
+.primaryButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 60px;
+  margin-top: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: var(--text-heading-sm);
+  letter-spacing: 0.06em;
+  transition:
+    background 0.15s ease,
+    transform 0.1s ease;
+}
+
+.primaryButton:hover:not(:disabled) {
+  background: #e07b52;
+}
+
+.primaryButton:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.primaryButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.footerText {
+  font-weight: 300;
+  font-size: var(--text-body);
+  text-align: center;
+  color: #000;
+}
+
+.footerText .link {
+  margin-left: 2px;
+}
+
+@media (max-width: 960px) {
+  .mobileLogo {
+    display: flex;
+  }
+  .main {
+    justify-content: flex-start;
+    padding-top: var(--space-12);
+  }
+}
+
+@media (max-width: 640px) {
+  .main {
+    padding: var(--space-6) var(--space-4);
+  }
+  .card {
+    padding: var(--space-8) var(--space-5);
+  }
+  .title {
+    font-size: var(--text-heading-sm);
+    line-height: 30px;
+  }
+  .primaryButton {
+    min-height: 52px;
+    font-size: var(--text-title);
+  }
+}

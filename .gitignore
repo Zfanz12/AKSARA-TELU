@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment variables (JANGAN pernah push rahasia/API key ke Git)
+.env
+.env.local
+.env.production
+.env.*.local
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/

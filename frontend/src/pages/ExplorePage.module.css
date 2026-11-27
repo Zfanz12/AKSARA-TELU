@@ -1,0 +1,151 @@
+.page {
+  min-height: 100vh;
+  background: var(--color-page);
+}
+
+/* Transisi Pop-in dan Fade-in 500ms saat halaman dimuat */
+@keyframes popInFade {
+  0% {
+    opacity: 0;
+    transform: scale(0.96) translateY(20px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.008) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Lebar konten 1216px (1280 - 2×32 padding) */
+.resultsInner,
+.sectionInner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.results {
+  background: var(--color-page);
+}
+
+.results .resultsInner {
+  animation: popInFade 1s cubic-bezier(0.16, 1, 0.3, 1) 600ms both;
+}
+
+.section {
+  background: var(--color-surface);
+}
+
+.sectionAnimate1 .sectionInner {
+  animation: popInFade 1s cubic-bezier(0.16, 1, 0.3, 1) 750ms both;
+}
+
+.sectionAnimate2 .sectionInner {
+  animation: popInFade 1s cubic-bezier(0.16, 1, 0.3, 1) 900ms both;
+}
+
+.sectionAnimate3 .sectionInner {
+  animation: popInFade 1s cubic-bezier(0.16, 1, 0.3, 1) 1050ms both;
+}
+
+.sectionAnimate4 .sectionInner {
+  animation: popInFade 1s cubic-bezier(0.16, 1, 0.3, 1) 1200ms both;
+}
+
+.cardItem {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  animation: popInFade 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.listItem {
+  animation: popInFade 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cardGrid,
+.cardGridResults {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--space-6);
+  row-gap: var(--space-5);
+  align-items: stretch;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: var(--color-surface, #ffffff);
+  border-radius: var(--radius-xl, 16px);
+  overflow: hidden;
+  border: 1px solid rgba(206, 218, 233, 0.7);
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+.list > *:last-child,
+.list > *:last-child > * {
+  border-bottom: 0 !important;
+}
+
+.paginationSpacing {
+  padding-top: var(--space-6);
+}
+
+.facultyBadge {
+  align-self: flex-start;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-full);
+  background: rgba(15, 76, 129, 0.1);
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: var(--text-caption);
+  line-height: 16px;
+  letter-spacing: 0.55px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.footerSpacer {
+  height: 35px;
+}
+
+.footerWrapper {
+  animation: popInFade 1s cubic-bezier(0.16, 1, 0.3, 1) 1250ms both;
+}
+
+@media (max-width: 1100px) {
+  .cardGrid,
+  .cardGridResults {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .resultsInner,
+  .sectionInner {
+    padding: var(--space-6) var(--space-4);
+  }
+  .cardGrid,
+  .cardGridResults {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .results .resultsInner,
+  .sectionInner,
+  .cardItem,
+  .listItem,
+  .footerWrapper {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

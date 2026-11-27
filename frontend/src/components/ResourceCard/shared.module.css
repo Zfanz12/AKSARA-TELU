@@ -1,0 +1,128 @@
+.category {
+  /* Hug isi seperti auto-layout Figma; nama kategori panjang turun ke baris berikutnya */
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  max-width: 100%;
+  min-height: 21px;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: var(--text-caption-sm);
+  line-height: 16.5px;
+  letter-spacing: 0.55px;
+  text-transform: uppercase;
+  white-space: normal;
+  overflow-wrap: break-word;
+  text-align: left;
+}
+
+.categoryIcon {
+  flex-shrink: 0;
+  width: 11.917px;
+  height: 9.75px;
+  margin-top: var(--space-1);
+}
+
+.format {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  background: rgba(10, 31, 46, 0.66);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-weight: 600;
+  font-size: var(--text-caption);
+  line-height: 16.5px;
+}
+
+.formatIcon {
+  width: 10.833px;
+  height: 10.833px;
+}
+
+/* Tombol bookmark glass untuk kartu grid (di atas cover thumbnail) */
+.bookmark {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  border: 0;
+  cursor: pointer;
+  background: rgba(10, 31, 46, 0.66);
+  backdrop-filter: blur(6px);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.bookmark:hover {
+  background: rgba(10, 31, 46, 0.85);
+  transform: scale(1.05);
+}
+
+/* Tombol bookmark polos/bersih tanpa buletan untuk mode list (mirip dengan Wawasan) */
+.bookmarkPlain {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  border: 0;
+  background: transparent;
+  color: #727780;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.bookmarkPlain:hover {
+  color: var(--color-primary);
+  transform: scale(1.15);
+}
+
+.bookmarkPlainActive {
+  color: var(--color-primary);
+}
+
+.bookmarkIconBox {
+  position: relative;
+  width: 9.333px;
+  height: 12px;
+}
+
+.bookmarkIcon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* SVG versi aktif sedikit lebih lebar (inset 0 -3.57% di Figma) */
+.bookmarkIconActive {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -3.57%;
+  right: -3.57%;
+  width: 107.14%;
+  height: 100%;
+}
+
+.thumbnail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}

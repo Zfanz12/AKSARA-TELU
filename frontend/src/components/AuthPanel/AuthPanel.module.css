@@ -1,0 +1,144 @@
+.panel {
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+  /* Figma: panel 601 dari 1437px */
+  width: 41.8%;
+  max-width: 640px;
+  height: 100vh;
+  min-height: 600px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-10) var(--space-9) var(--space-12);
+  font-family: 'Plus Jakarta Sans', var(--font-sans);
+  background-image: radial-gradient(
+      ellipse 50% 50% at 50% 50%,
+      rgba(232, 141, 103, 0.19) 0%,
+      rgba(232, 141, 103, 0) 82%
+    ),
+    linear-gradient(124.79deg, var(--color-primary) 0%, #0b3961 55.04%, #0b2f4a 100.06%);
+  color: #fff;
+}
+
+/* Lingkaran dekoratif dari Figma, diposisikan relatif terhadap panel */
+.ellipse1,
+.ellipse3,
+.orb {
+  position: absolute;
+  pointer-events: none;
+}
+
+.ellipse1 {
+  right: -45%;
+  top: -12%;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.ellipse3 {
+  left: 1%;
+  top: 52%;
+  width: 41%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+/* Lingkaran kaca + topi toga di tengah */
+.orb {
+  left: 30%;
+  top: 24%;
+  width: 41%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orbBg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cap {
+  position: relative;
+  width: 40%;
+  height: auto;
+}
+
+.logo {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  align-self: flex-start;
+}
+
+.logoIconBox {
+  position: relative;
+  width: 90px;
+  height: 70px;
+}
+
+.logoIcon {
+  position: absolute;
+  top: 0;
+  left: -2.78%;
+  width: 105.56%;
+  height: 100.72%;
+}
+
+.logoText {
+  display: flex;
+  flex-direction: column;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.logoName {
+  font-size: var(--text-display-sm);
+  letter-spacing: 0;
+}
+
+.logoTagline {
+  margin-top: 2px;
+  font-size: var(--text-label);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+/* Figma: judul berada tepat di bawah lingkaran toga (±55% tinggi panel) */
+.copy {
+  position: absolute;
+  z-index: 1;
+  left: 35px;
+  right: 35px;
+  top: 55%;
+  max-width: 500px;
+}
+
+.title {
+  font-weight: 700;
+  font-size: var(--text-heading-lg);
+  line-height: 38px;
+  letter-spacing: 0.06em;
+}
+
+.description {
+  margin-top: var(--space-6);
+  font-weight: 500;
+  font-size: var(--text-body-lg);
+  line-height: 20px;
+  letter-spacing: 0.06em;
+  color: #fff;
+}
+
+@media (max-width: 960px) {
+  .panel {
+    display: none;
+  }
+}

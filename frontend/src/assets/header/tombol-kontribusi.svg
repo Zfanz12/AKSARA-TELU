@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="115.5" height="38" viewBox="0 0 115.5 38" fill="none">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700&amp;display=swap');
+      .btn-text {
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        font-weight: 700;
+        font-size: 12px;
+        fill: #ffffff;
+      }
+    </style>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="120%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="1" stdDeviation="1" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  
+  <!-- Pill Background -->
+  <rect x="0.5" y="0.5" width="114.5" height="37" rx="18.5" fill="#0F4C81" filter="url(#shadow)"/>
+  
+  <!-- Circle Plus Icon (akar-icons:circle-plus) -->
+  <g transform="translate(12, 10)">
+    <circle cx="9" cy="9" r="8" stroke="white" stroke-width="1.6" fill="none"/>
+    <path d="M9 5.5V12.5M5.5 9H12.5" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+  
+  <!-- Label Text -->
+  <text x="39" y="23.5" class="btn-text">Kontribusi</text>
+</svg>

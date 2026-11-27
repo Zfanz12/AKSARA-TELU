@@ -1,0 +1,47 @@
+.box {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 240px;
+  padding: var(--space-10) var(--space-6);
+  border-radius: var(--radius-xl);
+  background: #fff;
+  box-shadow: var(--shadow-explore);
+  text-align: center;
+  font-size: var(--text-body);
+  color: var(--color-text-subtle);
+}
+
+.title {
+  font-weight: 600;
+  font-size: var(--text-body-lg);
+  color: var(--color-text);
+}
+
+.error {
+  color: #cf222e;
+}
+
+.button {
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 600;
+  font-size: var(--text-body-sm);
+}
+
+.spin {
+  color: var(--color-primary);
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

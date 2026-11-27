@@ -1,0 +1,264 @@
+/* ===== Shimmer Animation ===== */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+  background: #edf1f7;
+}
+
+.shimmer::after {
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.65) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmerWave 1.6s infinite cubic-bezier(0.4, 0, 0.2, 1);
+  content: '';
+}
+
+@keyframes shimmerWave {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ================= GRID SKELETON (1:1 ResourceCard) ================= */
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--color-surface, #fff);
+  border-radius: var(--radius-xl, 16px);
+  box-shadow: var(--shadow-card, 0 8px 30px rgba(0, 0, 0, 0.04));
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.preview {
+  position: relative;
+  height: 160px;
+  padding: var(--space-4, 16px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #dbe4f0;
+  flex-shrink: 0;
+}
+
+.previewTop {
+  display: flex;
+}
+
+.categoryBadge {
+  width: 110px;
+  height: 24px;
+  border-radius: var(--radius-sm, 6px);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.previewBottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.formatBadge {
+  width: 44px;
+  height: 20px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.bookmarkBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.body {
+  padding: var(--space-5, 20px);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 8px);
+}
+
+.course {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2, 8px);
+  height: 18px;
+  margin-bottom: 2px;
+}
+
+.courseIcon {
+  width: 15px;
+  height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.courseText {
+  width: 120px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.texts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 8px);
+  height: 92px;
+}
+
+.titleLine1 {
+  height: 18px;
+  width: 92%;
+  border-radius: 4px;
+}
+
+.titleLine2 {
+  height: 18px;
+  width: 65%;
+  border-radius: 4px;
+}
+
+.descLine1 {
+  height: 14px;
+  width: 100%;
+  border-radius: 4px;
+  margin-top: 4px;
+}
+
+.descLine2 {
+  height: 14px;
+  width: 78%;
+  border-radius: 4px;
+}
+
+.tags {
+  display: flex;
+  gap: var(--space-2, 8px);
+  height: 52px;
+  padding: var(--space-3, 12px) 0;
+  align-items: flex-start;
+}
+
+.tagChip {
+  height: 22px;
+  border-radius: var(--radius-sm, 4px);
+}
+
+.footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2, 8px);
+  padding-top: var(--space-4, 16px);
+  border-top: 1px solid var(--color-border-soft, #edf1f7);
+  min-height: 52px;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2, 8px);
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.authorLines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.authorName {
+  height: 14px;
+  width: 80px;
+  border-radius: 4px;
+}
+
+.authorMeta {
+  height: 11px;
+  width: 55px;
+  border-radius: 3px;
+}
+
+.stats {
+  display: flex;
+  gap: var(--space-3, 12px);
+  align-items: center;
+}
+
+.statItem {
+  height: 14px;
+  width: 38px;
+  border-radius: 4px;
+}
+
+/* ================= LIST SKELETON (1:1 ResourceListItem) ================= */
+.listItem {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  height: 176px;
+  overflow: hidden;
+  background: var(--color-surface, #fff);
+  border-style: solid;
+  border-color: #cedae9;
+  border-width: 0.5px 1px 0.5px 0;
+  box-shadow: var(--shadow-explore, 0 4px 20px rgba(0, 0, 0, 0.05));
+}
+
+.listPreview {
+  width: 199px;
+  flex-shrink: 0;
+  padding: var(--space-4, 16px) var(--space-3, 12px) var(--space-3, 12px) var(--space-4, 16px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #dbe4f0;
+}
+
+.listContent {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-4, 16px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.listHeading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3, 12px);
+}
+
+.listTitleBlock {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+

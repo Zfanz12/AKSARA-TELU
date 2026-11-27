@@ -1,0 +1,195 @@
+/* ===== Shimmer Animation ===== */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+  background: #edf1f7;
+}
+
+.shimmer::after {
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.65) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmerWave 1.6s infinite cubic-bezier(0.4, 0, 0.2, 1);
+  content: '';
+}
+
+@keyframes shimmerWave {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ================= ARTICLE SKELETON (1:1 ArticleCard) ================= */
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+  height: 100%;
+  background: var(--color-surface, #fff);
+  border-radius: var(--radius-xl, 16px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.media {
+  position: relative;
+  height: 210px;
+  overflow: hidden;
+  background: #dbe4f0;
+  flex-shrink: 0;
+}
+
+.label {
+  position: absolute;
+  left: 12px;
+  top: 15px;
+  width: 85px;
+  height: 20px;
+  border-radius: var(--radius-md, 6px);
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: var(--space-6, 24px);
+}
+
+.texts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 8px);
+}
+
+.titleLine1 {
+  height: 20px;
+  width: 88%;
+  border-radius: 4px;
+}
+
+.titleLine2 {
+  height: 20px;
+  width: 58%;
+  border-radius: 4px;
+  margin-bottom: 2px;
+}
+
+.excerptLine1 {
+  height: 14px;
+  width: 100%;
+  border-radius: 4px;
+  margin-top: 2px;
+}
+
+.excerptLine2 {
+  height: 14px;
+  width: 75%;
+  border-radius: 4px;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: var(--space-4, 16px);
+  border-top: 1px solid #f0f2f7;
+  min-height: 48px;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2, 8px);
+}
+
+.avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.authorName {
+  height: 14px;
+  width: 85px;
+  border-radius: 4px;
+}
+
+.dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #cbd5e1;
+}
+
+.readTime {
+  height: 14px;
+  width: 60px;
+  border-radius: 4px;
+}
+
+.bookmark {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+
+/* ================= LIST SKELETON (1:1 ArticleListItem) ================= */
+.listItem {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  height: 176px;
+  overflow: hidden;
+  background: var(--color-surface, #fff);
+  border-style: solid;
+  border-color: #cedae9;
+  border-width: 0.5px 1px 0.5px 0;
+  box-shadow: var(--shadow-explore, 0 4px 20px rgba(0, 0, 0, 0.05));
+}
+
+.listPreview {
+  position: relative;
+  width: 210px;
+  flex-shrink: 0;
+  background: #dbe4f0;
+}
+
+.listContent {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-4, 16px) var(--space-5, 20px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.listTopSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.listHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3, 12px);
+}
+
+.listTitleLines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+
